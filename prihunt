@@ -17,8 +17,11 @@ composites = [False] * n
 t0 = time.time()
 
 for i in range(2, n):
+  #print('i:', i)
   if not composites[i]:
-    for r in range(2*i, n, i):
+    #print('(prime)')
+    for r in range(i*i, n, i):
+      #print('  r:', r)
       composites[r] = True
 
 primes = tuple(ix for (ix, c) in enumerate(composites) if not c)

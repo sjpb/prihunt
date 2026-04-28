@@ -16,7 +16,7 @@ composites = [False] * n
 
 t0 = time.time()
 
-for i in range(2, n):
+for i in range(2, int(n**0.5)):
   #print('i:', i)
   if not composites[i]:
     #print('(prime)')
@@ -28,8 +28,8 @@ primes = tuple(ix for (ix, c) in enumerate(composites) if not c)
 
 dur = time.time() - t0
 nprimes = len(primes)
-print(f"Got {nprimes} primes in {dur}s (~{int(nprimes/dur)} primes/sec)")
 print(primes)
+print(f"Got {nprimes} primes in {dur}s (~{int(nprimes/dur)} primes/sec)")
 
 if check_mode:
   if primes[2:] != OEIS_PRIMES:
